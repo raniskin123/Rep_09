@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ meta.title }}</title>
+    <meta name="description" content="{{ meta.description }}">
+    <meta name="keywords" content="{{ meta.keywords }}">
+    <meta name="author" content="{{ meta.author }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ meta.canonical_url }}">
+
+    <meta property="og:title" content="{{ meta.title }}">
+    <meta property="og:description" content="{{ meta.description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ meta.canonical_url }}">
+    <meta property="og:site_name" content="{{ meta.site_name }}">
+    <meta property="og:locale" content="ru_RU">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ meta.title }}">
+    <meta name="twitter:description" content="{{ meta.description }}">
+
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+            color: #202124;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        .hero, .card {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+        .hero {
+            padding: 28px;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+        .hero p {
+            margin: 0;
+            line-height: 1.6;
+            color: #5f6368;
+        }
+        .card {
+            padding: 18px 20px;
+            margin-bottom: 12px;
+        }
+        .card h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+        .card p {
+            margin: 0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <section class="hero">
+            <h1>Проект 9</h1>
+            <p>{{ meta.description }}</p>
+        </section>
+
+        {% for section in sections %}
+            <article class="card">
+                <h2>{{ section.title }}</h2>
+                <p>{{ section.text }}</p>
+            </article>
+        {% endfor %}
+    </main>
+</body>
+</html>
